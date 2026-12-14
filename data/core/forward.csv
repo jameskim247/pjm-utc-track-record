@@ -1,1 +1,1 @@
-date,decision,timestamp_utc,paths,provisional,settlement,revision,bids,mw,mwh,gross,reserve,admin,impact,segments,fixed,base,stress,severe
+date,decision,timestamp_utc,paths,provisional,da_utc,submitted_mwh,da_filled_mwh,rt_utc,first_gross_usd,settlement,revision,bids,mw,mwh,gross,reserve,admin,impact,segments,fixed,base,stress,severe

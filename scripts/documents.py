@@ -55,6 +55,8 @@ Totals use unrounded daily amounts. The simulated universe expanded to 47 locati
 
 ## Data and verification
 
+**Daily market updates** · The [forward CSV](data/core/forward.csv) records the decision first. Starting at 1:31 pm Eastern on the preceding day, the publisher checks for complete PJM day-ahead prices and reports simulated cleared MWh. After delivery it checks for complete official hourly real-time prices and reports the first modeled gross P&L before fees. Checks repeat daily, including weekends. Blank fields mean unavailable or pending. DA and RT timestamps are capture times. The first gross mark stays fixed. Settlement columns report the latest cost-adjusted calculation and revisions separately. These are paper results.
+
 [Daily](data/core/daily.csv) · [Weekly](data/core/weekly.csv) · [Monthly](data/core/monthly.csv) · [Annual](data/core/summary.csv) · [Reconciliation](data/core/reconciliation.csv) · [Coverage](data/core/coverage.csv) · [Status](data/core/publication.json)
 
 [Risk and stress tests](data/risk/stress.md) · [Fees](data/docs/fees.md) · [Submission and credit](data/docs/submission-credit.md) · [Evidence](data/docs/evidence.md) · [File hashes](proof/records.sha256)
@@ -79,5 +81,5 @@ def verify(rows):
                 require(target.is_relative_to(ROOT) and target.exists(),'Invalid link '+link)
     require(digest(b''.join((ROOT/k).read_bytes() for k in sorted(FILES)))==BINDING,'Document snapshot mismatch')
 
-BINDING='efbd550d17bbe7a00187c6e534d8b793da46c60c2e0cc098a3a67525a0f002d3'
+BINDING='add0129c830a7eccf01dc7aa36f4c638f904fa74c465600423b5239da75ba4e9'
 

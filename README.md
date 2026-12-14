@@ -44,6 +44,8 @@ Totals use unrounded daily amounts. The simulated universe expanded to 47 locati
 
 ## Data and verification
 
+**Daily market updates** · The [forward CSV](data/core/forward.csv) records the decision first. Starting at 1:31 pm Eastern on the preceding day, the publisher checks for complete PJM day-ahead prices and reports simulated cleared MWh. After delivery it checks for complete official hourly real-time prices and reports the first modeled gross P&L before fees. Checks repeat daily, including weekends. Blank fields mean unavailable or pending. DA and RT timestamps are capture times. The first gross mark stays fixed. Settlement columns report the latest cost-adjusted calculation and revisions separately. These are paper results.
+
 [Daily](data/core/daily.csv) · [Weekly](data/core/weekly.csv) · [Monthly](data/core/monthly.csv) · [Annual](data/core/summary.csv) · [Reconciliation](data/core/reconciliation.csv) · [Coverage](data/core/coverage.csv) · [Status](data/core/publication.json)
 
 [Risk and stress tests](data/risk/stress.md) · [Fees](data/docs/fees.md) · [Submission and credit](data/docs/submission-credit.md) · [Evidence](data/docs/evidence.md) · [File hashes](proof/records.sha256)

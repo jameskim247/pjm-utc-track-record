@@ -63,6 +63,22 @@ def build():
             at=signed(canonical(obj),prefix+'.tsr')
             require(cutoff(day)-timedelta(minutes=30)<=at<cutoff(day),'Decision window')
             row['timestamp_utc']=at.isoformat()
+            for stage in ('da','rt'):
+                name=f'proof/core/market/{day}-{stage}.json'
+                if not (ROOT/name).exists():break
+                mark=read(name,'date stage decision observed evidence submitted filled gross')
+                require(mark['decision']==prev and mark['date']==str(day) and mark['stage']==stage,'Market link')
+                hashed(mark['evidence'])
+                observed=datetime.fromisoformat(mark['observed'])
+                require(observed>=datetime.combine(day+timedelta(days=1) if stage=='rt' else day-timedelta(days=1),time(0) if stage=='rt' else time(11),ET) and observed>at,'Market time')
+                require(type(mark['submitted']) is int and type(mark['filled']) in [float,int] and mark['submitted']>=mark['filled']>=0 and mark['filled']*2%1==0,'Market volumes')
+                if stage=='da':
+                    require(mark['gross'] is None,'Premature gross')
+                    row.update(da_utc=mark['observed'],submitted_mwh=mark['submitted'],da_filled_mwh=mark['filled'])
+                else:
+                    require(mark['filled']==row['da_filled_mwh'] and mark['submitted']==row['submitted_mwh'] and observed>=datetime.fromisoformat(row['da_utc']),'DA mismatch')
+                    require(re.fullmatch(r'-?[0-9]+[.][0-9]{9}',mark['gross']),'Gross format')
+                    row.update(rt_utc=mark['observed'],first_gross_usd=mark['gross'])
             folder='proof/core/settlements/forward/'+str(day)+'/'
             last=None
             for j,p in enumerate(sorted((ROOT/folder).glob('*.json'))):
@@ -81,7 +97,7 @@ def build():
             if last:settled+=1
         data.append(row)
     f=io.StringIO()
-    w=csv.DictWriter(f,fieldnames='date decision timestamp_utc paths provisional settlement revision'.split()+KEYS,lineterminator='\n')
+    w=csv.DictWriter(f,fieldnames='date decision timestamp_utc paths provisional da_utc submitted_mwh da_filled_mwh rt_utc first_gross_usd settlement revision'.split()+KEYS,lineterminator='\n')
     w.writeheader();w.writerows(data)
     info=dict(status='registered' if not data else 'tracking' if len(data)<730 else 'window_closed',days=len(data),settled=settled,missed=miss,start=str(START),through=data[-1]['date'] if data else None)
     return files,f.getvalue().encode(),info
