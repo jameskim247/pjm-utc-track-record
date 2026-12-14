@@ -51,7 +51,7 @@ Totals use unrounded daily amounts. The simulated universe expanded to 47 locati
 
 ### Forward paper record
 
-Forward evaluation has not started. The historical ledger ends September 30, 2026. No later dates are included.
+**Buffer-F1** is registered from December 15, 2026. The [separate daily record](data/core/forward.csv) lists timestamped decisions, misses and settlement status. [Forward methodology](data/docs/forward.md) explains the provisional signal fallback and [registration](proof/core/commitments/registration.json). The historical figures above exclude every forward date.
 
 ## Data and verification
 
@@ -79,5 +79,5 @@ def verify(rows):
                 require(target.is_relative_to(ROOT) and target.exists(),'Invalid link '+link)
     require(digest(b''.join((ROOT/k).read_bytes() for k in sorted(FILES)))==BINDING,'Document snapshot mismatch')
 
-BINDING='f4ca403638d532d3ff37a68b9500d83710be6afe2014a93c8c4f92a8b8ce5558'
+BINDING='efbd550d17bbe7a00187c6e534d8b793da46c60c2e0cc098a3a67525a0f002d3'
 

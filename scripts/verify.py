@@ -15,6 +15,9 @@ def verify():
     import documents
     documents.verify(rows)
     allowed.update(documents.FILES)
+    import forward
+    allowed.update(forward.build()[0])
+    allowed.add('scripts/forward.py')
     allowed.update('proof/core/settlements/'+r['date']+'.json' for r in rows)
     allowed.update('scripts/'+name+'.py' for name in ['verify','records','risk','settlement','documents'])
     allowed.update(['.github/workflows/verify.yml','.gitattributes','.gitignore'])

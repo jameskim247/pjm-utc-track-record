@@ -53,10 +53,11 @@ def build(rows):
     for name,table in tables.items():out['data/core/'+name+'.csv']=csv_bytes(table)
     info=dict(portfolio='Buffer',currency='USD',historical=summary(rows),active_pricing=summary(rows[181:]),
         positive_months=sum(x['net']>0 for x in tables['monthly']),months=len(tables['monthly']),
-        forward=dict(status='not_started',days=0,settled=0),funded_trading_enabled=False,
+        forward=__import__('forward').build()[2],funded_trading_enabled=False,
         historical_anchor=ANCHOR,calendar='Eastern operating dates. Weeks begin Monday. Period drawdowns reset at the start of each window.',
         evidence='Retrospective development replay. No contemporaneous order timestamps or independent capacity validation.')
     import json
     out['data/core/publication.json']=canonical(json.loads(json.dumps(info,default=str)))
+    out['data/core/forward.csv']=__import__('forward').build()[1]
     return out
 

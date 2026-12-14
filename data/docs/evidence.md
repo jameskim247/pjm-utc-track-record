@@ -10,6 +10,6 @@ Weeks begin Monday. Cash drawdown is the largest decline from a running high sta
 
 ## Prospective evidence
 
-No forward evaluation has started in this release. Future decisions require independently signed timestamps on commitments before the decision cutoff. Private inputs and order details stay private. A timestamp establishes existence of a digest by a time. It cannot show that a market participant executed a trade. Pending settlements, missed or unverifiable decisions and dates outside the record must remain distinct. Corrections retain their original evidence and actual revision times. A historical reconstruction cannot replace a missed decision.
+The [forward record](forward.md) is separate from the historical release. Prospective decisions require independently signed timestamps on commitments before the decision cutoff. Private inputs and order details stay private. A timestamp establishes existence of a digest by a time. It cannot show that a market participant executed a trade. Pending settlements, missed or unverifiable decisions and dates outside the record must remain distinct. Corrections retain their original evidence and actual revision times. A historical reconstruction cannot replace a missed decision.
 
 [File hashes](../../proof/records.sha256) · [Publication status](../core/publication.json)
