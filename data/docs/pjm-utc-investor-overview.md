@@ -1,39 +1,31 @@
 # CurrentIQ | PJM Up-to-Congestion Trading
 
-## A capital and execution partnership for systematic congestion trading
+Jan 1, 2023 to Sep 30, 2026 · 1,369 daily observations  
+Simulated P&L in USD after modeled costs.
 
-CurrentIQ develops proposed PJM UTC portfolios. A partner would bring qualified access, collateral, execution expertise and risk oversight. The first decision is whether a smaller portfolio can absorb actual participant costs and still justify a forward evaluation.
+[Investor brief (PDF)](currentiq-pjm-utc-investor-brief.pdf) · [Repository](../../README.md)
 
-[Three-page investor brief](currentiq-pjm-utc-investor-brief.pdf) · [Daily ledger](../core/daily.csv) · [Coverage](../core/coverage.csv)
+| Cumulative P&L | Annualized Sharpe | Maximum drawdown | Worst day |
+|---:|---:|---:|---:|
+| **$5,661,276** | **3.319** | **-$213,302** | **-$112,737** |
 
-![Cumulative modeled net and peak-to-trough drawdown. The shaded period covers initialization.](assets/pjm-utc-historical-performance.png)
+![Cumulative P&L and drawdown](assets/performance.svg)
 
-[Chart values](assets/pjm-utc-historical-performance-data.csv) · [Calendar results](../core/summary.csv)
+## Annual results
 
-## What the simulation earned
+| Year | P&L | Maximum drawdown | Worst day |
+|---|---:|---:|---:|
+| 2023 | $781,203 | -$204,896 | -$112,737 |
+| 2024 | $1,000,795 | -$213,302 | -$80,007 |
+| 2025 | $2,776,877 | -$121,268 | -$90,463 |
+| 2026 | $1,102,402 | -$92,973 | -$81,742 |
 
-The January 2021 to September 2026 replay generated $7,716,959 after modeled charges. The first 181 days contributed $270,232 before Buffer pricing. From July 2021 onward Buffer pricing covered 1,918 days and $7,446,727 of net cash. Both periods form one historical reconstruction. The $5 million account sets the initial simulation scale. No capital was deployed.
+## Risk
 
-Of 22,712,731 proposed MWh across 2,784,157 tickets, 2,036,871 MWh received modeled awards. The quantity-weighted fill rate was 8.97%. The ledger earned $3.79 per filled MWh after allocating all modeled charges, including charges on unsuccessful proposals.
+Market prices, liquidity and execution costs can change results. Losses can exceed the drawdown shown.
 
-### Margin and available size
+Only reported amounts enter totals. Blank values are unavailable. Estimates may be revised. Sharpe uses daily P&L and sample volatility, annualized by √365. Annual drawdowns reset each January.
 
-| January through September | 2025 | 2026 |
-|---|---:|---:|
-| Filled MWh per calendar day | 844 | 353 |
-| Net per filled MWh | $5.24 | $11.43 |
-| Net cash | $1,206,056 | $1,102,402 |
+## Data
 
-Higher unit margins could not fully replace lost volume. A partner should test how much size would clear at the assumed price and how often several positions could lose together. [Historical risk and execution tests](../risk/stress.md)
-
-## What a partner should examine
-
-1. **Reconcile evidence.** Pick one routine day and one large loss. Compare archived quotes, award assumptions, price vintages and modeled charges against participant practice. [Evidence](evidence.md) · [Fees](fees.md)
-2. **Assess execution.** Test limited volume, partial awards and delayed receipts. Agree on the account, collateral and exposure limits before selecting a pilot size. [Submission and credit](submission-credit.md)
-3. **Evaluate prospectively.** Freeze the model, decision deadline and evaluation rules. Obtain independently timestamped commitments and keep revisions visible. Any capital allocation requires a separate decision.
-
-CurrentIQ would retain its research and software. A partner would control market participation, funding, execution and risk approval.
-
-**James Kim, PhD · CurrentIQ LLC** · [james@currentiq.app](mailto:james@currentiq.app) · [currentiq.app](https://currentiq.app)
-
-[Repository and verification](../../README.md)
+[Daily](../core/daily.csv) · [Weekly](../core/weekly.csv) · [Monthly](../core/monthly.csv) · [Annual](../core/summary.csv)

@@ -1,4 +1,4 @@
-name: Verify Buffer publication
+name: Verify published record
 on:
   push:
   pull_request:
