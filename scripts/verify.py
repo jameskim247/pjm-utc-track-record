@@ -18,10 +18,13 @@ def validate():
         assert r['status'] in ('pending','recovery_pending','awaiting_final','awaiting_rates')
         assert r['cumulative_pnl']==r['drawdown']==''
         continue
-    assert r['status']=='reported'
+    assert r['status']=='reported' or r['status']=='provisional' and '2026-11-01'<=r['date']<='2026-12-14'
     x=D(r['pnl']);assert x.is_finite()
     vals.append(x);total+=x;high=max(high,total);dd=min(dd,total-high)
     assert (D(r['cumulative_pnl']),D(r['drawdown']))==(total,total-high)
+ estimates=[r['date'] for r in data if r['status']=='provisional']
+ for month,n in [('2026-11',30),('2026-12',14)]:
+    assert sum(d.startswith(month) for d in estimates) in (0,n)
  for name in ('weekly','monthly','summary'):
     cursor=0
     for r in rows(name):
@@ -39,7 +42,9 @@ def validate():
         assert group(r['period_start'])==group(r['period_end'])
         assert cursor==len(data) or group(data[cursor]['date'])!=group(r['period_start'])
         states={x['status'] for x in data[first:cursor]}
-        assert r['status']==(next(iter(states)) if len(states)==1 else 'partial' if items else 'pending')
+        if 'provisional' in states:
+            assert r['status']==('partial_provisional' if len(items)<cursor-first else 'provisional')
+        else:assert r['status']==(next(iter(states)) if len(states)==1 else 'partial' if items else 'pending')
         assert (r['reported_days'],r['calendar_days'])==(str(len(items)),str(cursor-first))
         if items:assert tuple(D(r[k]) for k in ('pnl','max_drawdown','worst_day'))==(v,loss,min(items))
         else:assert r['pnl']==r['max_drawdown']==r['worst_day']==''
@@ -47,12 +52,17 @@ def validate():
  ratio=float(statistics.mean(vals)/statistics.stdev(vals))*math.sqrt(365)
  for f in [root/'README.md',*list((root/'data/docs').glob('*.md'))]:
     text=f.read_text(encoding='utf8')
+    assert ('**Provisional net P&L' in text)==bool(estimates)
+    if estimates:
+        assert estimates[0] in text and estimates[-1] in text and 'December 15, 2026' in text
+        assert text.index('**Provisional net P&L')<text.index('| Cumulative P&L')
     assert 'Sharpe' in text and 'Simulated' in text and '## Risk' in text and f'{ratio:.3f}' in text
     assert f'${total:,.0f}' in text and f'${-dd:,.0f}' in text
     for path in re.findall(r'\]\(([^)]+)\)',text):
         p=(f.parent/path).resolve();assert p.is_relative_to(root) and p.is_file()
  assert len(list(root.rglob('*.csv')))==4 and not list((root/'data').rglob('*.json'))
  ElementTree.parse(root/'data/docs/assets/performance.svg')
+ assert ('provisional' in (root/'data/docs/assets/performance.svg').read_text().lower())==bool(estimates)
  assert len(list((root/'data/docs').glob('*.pdf')))==1
  manifest=(root/'proof/records.sha256').read_text().splitlines()
  for entry in manifest:
