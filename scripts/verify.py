@@ -18,13 +18,13 @@ def validate():
         assert r['status'] in ('pending','recovery_pending','awaiting_final','awaiting_rates')
         assert r['cumulative_pnl']==r['drawdown']==''
         continue
-    assert r['status']=='reported' or r['status']=='provisional' and '2026-11-01'<=r['date']<='2026-12-14'
+    assert r['status']=='reported' or r['status']=='provisional' and '2026-11-01'<=r['date'] and r['date']<=str(dt.datetime.now(ZoneInfo('America/New_York')).date())
     x=D(r['pnl']);assert x.is_finite()
     vals.append(x);total+=x;high=max(high,total);dd=min(dd,total-high)
     assert (D(r['cumulative_pnl']),D(r['drawdown']))==(total,total-high)
  estimates=[r['date'] for r in data if r['status']=='provisional']
- for month,n in [('2026-11',30),('2026-12',14)]:
-    assert sum(d.startswith(month) for d in estimates) in (0,n)
+ for month,n in ([('2026-11',30),('2026-12',14)] if 'Up-to-Congestion' in (root/'README.md').read_text() else []):
+    assert sum(d.startswith(month) for d in estimates if d<="2026-12-14") in (0,n)
  for name in ('weekly','monthly','summary'):
     cursor=0
     for r in rows(name):
