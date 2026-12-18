@@ -1,6 +1,6 @@
 # CurrentIQ | PJM Up-to-Congestion Trading
 
-Jan 1, 2023 to Dec 16, 2026 · 1,446 daily observations
+Jan 1, 2023 to Dec 17, 2026 · 1,447 daily observations
 
 Simulated P&L in USD.
 
@@ -8,7 +8,7 @@ Simulated P&L in USD.
 
 | Cumulative P&L | Annualized Sharpe | Maximum drawdown | Worst day |
 |---:|---:|---:|---:|
-| **$6,273,539** | **3.327** | **-$213,302** | **-$112,737** |
+| **$6,248,968** | **3.312** | **-$213,302** | **-$112,737** |
 
 ![Cumulative P&L and drawdown](data/docs/assets/performance.svg)
 
@@ -19,7 +19,7 @@ Simulated P&L in USD.
 | 2023 | $781,202.63 | 2.538 | -$204,896 | -$112,737 | — | — |
 | 2024 | $1,000,795.11 | 2.879 | -$213,302 | -$80,007 | — | — |
 | 2025 | $2,776,877.04 | 4.773 | -$121,268 | -$90,463 | — | — |
-| 2026 YTD | $1,714,663.78 | 3.009 | -$99,778 | -$81,742 | — | — |
+| 2026 YTD | $1,690,093.30 | 2.958 | -$99,778 | -$81,742 | — | — |
 
 Sharpe uses daily P&L and sample volatility, annualized by √365. Annual drawdowns reset each January.
 
