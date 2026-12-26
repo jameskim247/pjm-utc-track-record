@@ -1,0 +1,39 @@
+# PJM UTC · Methodology
+
+[Results](README.md) · [Investor brief](investor-brief.pdf) · [CSV definitions](data/README.md)
+
+**Simulation · January 1, 2023 – November 30, 2026**. These results replace the previous reporting format. Changes to strategy selection, sizing, clearing and charges make earlier series unsuitable for splicing into this record.
+
+## Market inputs and coverage
+
+A path spread equals the sink price minus the source price. Each awarded MWh earns the real-time spread less the day-ahead spread before charges. A negative day-ahead spread pays the trader at the auction. The position can then owe money in real time.
+
+- **Balanced** — Trades both paths that cost money and paths that pay money at the day-ahead auction.
+- **Long** — Emphasizes paths expected to cost money day-ahead and gain if the spread widens in real time.
+- **Short** — Emphasizes paths expected to pay money day-ahead and gain if the offsetting real-time payment is smaller.
+
+The joint path simulation uses modeled network response, correlated congestion and the UTC charge schedule. The filing screen totals entries across strategies within this product. Published market inputs cannot verify the incremental capacity of every path. Availability of similar paths does not establish how much volume would clear on a given constraint.
+
+Price impact is the modeled change in clearing price caused by the submitted orders. A portfolio is evaluated as one account, including interacting orders and common charges. Its results cannot be reproduced by adding the component returns. Historical market data cannot establish actual incremental fills, participant-specific credit terms or final invoices.
+
+## Capital and return
+
+For the reference size, operating funding is the greater of a $1M planning floor and peak modeled collateral plus the shortfall from the high-water mark of settled cash before final liquidation. The risk reserve is twice the observed maximum trading drawdown. The floor is a study assumption, not a universal exchange minimum. Funding uses full-history information and may understate future needs.
+
+| Choice | Operating | Reserve | Funding | Adverse P&L / year | Adverse Sharpe | Adverse ROC |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Balanced | $1,000,000 | $407,331 | $1,407,331 | $614,459 | 2.25 | 43.27% |
+| Short | $1,000,000 | $464,219 | $1,464,219 | $621,524 | 1.92 | 40.65% |
+| Long | $1,000,000 | $586,217 | $1,586,217 | $387,132 | 1.26 | 23.78% |
+
+Annualized trading ROC equals average daily trading P&L times 365 divided by modeled funding. Calendar returns use each period’s actual P&L over that same fixed denominator. Figures exclude interest, financing, business overhead, taxes, management fees and partner compensation. The adverse sensitivity uses a funding denominator at least as large as the reference case.
+
+A hosted pilot requires a separate replay with the desk’s budget, trade increments, fees and credit terms. Any arrangement to share losses requires separate written terms.
+
+## Selection and risk
+
+The strategies were developed with knowledge of 2023–2026. We evaluated three individual strategies and four combinations. This page shows selected results, including at most two portfolios. The selection favors historical winners. The record provides no independent test of future profitability.
+
+For inclusion, each calendar segment had to be profitable, as did the full record without its five largest daily gains. Maximum drawdown and worst daily loss could not exceed 20% and 10% of modeled funding. We also checked submission counts and required an adverse Sharpe of at least 1.0 and adverse trading ROC of at least 15%. The adverse scenario models reduced market depth and weaker trading results. It is a sensitivity test, not a loss bound.
+
+Eligible choices are ordered by the geometric mean of ordinary and adverse Sharpe and trading ROC. Sharpe equals mean daily trading P&L divided by its sample standard deviation times the square root of 365. It includes zero days and does not adjust for serial correlation. Maximum drawdown is the largest decline in cumulative P&L from the preceding high, including a zero opening balance. Correlations use daily P&L on matching dates.

@@ -1,32 +1,46 @@
-# CurrentIQ | PJM Up-to-Congestion Trading
+# CurrentIQ · PJM Up-to-Congestion Trading
 
-Jan 1, 2023 to Dec 23, 2026 · 1,453 daily observations
+Up-to-congestion bids trade a change in the price difference between two PJM settlement points.
 
-Simulated P&L in USD. Includes estimates pending ISO updates. See daily records.
+**Simulated results · January 1, 2023 – November 30, 2026 · 1,430 days**  
+After modeled price impact and settlement charges. The strategies were developed and ranked with knowledge of this history.
 
-[Investor brief (PDF)](data/docs/currentiq-pjm-utc-investor-brief.pdf) · [Investor overview](data/docs/pjm-utc-investor-overview.md)
+[One-page brief](investor-brief.pdf) · [Daily records and CSV guide](data/README.md) · [Methodology](methodology.md) · [All markets](https://github.com/jameskim247/currentiq-power-trading)
 
-| Cumulative P&L | Annualized Sharpe | Maximum drawdown | Worst day |
-|---:|---:|---:|---:|
-| **$6,385,259** | **3.368** | **-$211,818** | **-$112,129** |
+## Results
 
-![Cumulative P&L and drawdown](data/docs/assets/performance.svg)
+| Choice | P&L / year | Sharpe | ROC | Max drawdown | Worst day | Positive months |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **[Balanced](data/strategies/balanced/daily.csv)** | $1.08M | 3.28 | 76.7% | -14.5% | -$125K | 41 / 47 |
+| **[Short](data/strategies/short/daily.csv)** | $1.17M | 3.01 | 79.7% | -15.9% | -$134K | 41 / 47 |
+| [Long](data/strategies/long/daily.csv) | $893K | 2.43 | 56.3% | -18.5% | -$145K | 35 / 47 |
 
-## Annual results
+P&L, Sharpe and return on capital (ROC) are annualized. Drawdown is measured against modeled funding. The first two rows lead the full-period ranking.
 
-| Year | P&L | Sharpe | Max drawdown | Worst day | Required capital | ROC |
-|---|---:|---:|---:|---:|---:|---:|
-| 2023 | $823,322.55 | 2.668 | -$201,315 | -$112,129 | $618,744.62 | 138.80% |
-| 2024 | $1,037,472.13 | 2.976 | -$211,818 | -$79,368 | $578,058.88 | 185.73% |
-| 2025 | $2,817,130.12 | 4.824 | -$118,942 | -$89,911 | $361,919.84 | 794.21% |
-| 2026 YTD | $1,707,334.39 | 2.957 | -$98,710 | -$81,598 | $1,620,331.71 | 110.47% |
+![Cumulative simulated trading P&L and drawdown for Balanced and Short](assets/performance.png)
 
-Capital includes operating cash and a risk reserve. ROC includes 4% annual interest on available cash.
+## Trading P&L by year
 
-Sharpe uses daily P&L and sample volatility, annualized by √365. Annual drawdowns reset each January.
+| Choice | 2023 | 2024 | 2025 | 2026 to Nov 30 | Total |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Balanced | $1,123,685 | $975,862 | $1,089,141 | $1,041,655 | $4,230,343 |
+| Short | $855,807 | $1,166,925 | $1,372,719 | $1,174,666 | $4,570,119 |
+| Long | $1,206,656 | $871,839 | $786,428 | $635,224 | $3,500,147 |
 
-## Data
+Dollar results cover only the dates shown. Individual years are not annualized. Availability of similar paths does not establish how much volume would clear on a given constraint.
 
-[Daily](data/core/daily.csv) · [Weekly](data/core/weekly.csv) · [Monthly](data/core/monthly.csv) · [Annual](data/core/summary.csv) · [Capital and ROC](data/core/capital.csv) · [Performance](data/core/performance.csv)
+## Daily P&L correlation
 
-Retrospective simulations for missed submissions on 2026-12-19. Estimated results update with official prices and charges.
+| Strategy | Balanced | Long | Short |
+| :--- | ---: | ---: | ---: |
+| Balanced | — | +0.85 | +0.94 |
+| Long | +0.85 | — | +0.74 |
+| Short | +0.94 | +0.74 | — |
+
+The alternatives share market exposure. Combining them would require a separate auction and funding analysis. Low average correlation can coexist with large losses on the same day.
+
+## Hosting a strategy or portfolio
+
+[Contact James Kim, PhD](mailto:info@currentiq.app) to evaluate a complete strategy or portfolio at your desk’s proposed size. A smaller pilot requires its own execution and funding review.
+
+Historical simulations do not establish achievable fills or future returns. [CurrentIQ](https://currentiq.app/)
