@@ -2,7 +2,7 @@
 
 [Results](README.md) · [Investor brief](investor-brief.pdf) · [CSV definitions](data/README.md)
 
-**Simulation · January 1, 2023 – November 30, 2026**. These results replace the previous reporting format. Changes to strategy selection, sizing, clearing and charges make earlier series unsuitable for splicing into this record.
+**Simulation · January 1, 2023 – December 17, 2026**. These results replace the previous reporting format. Changes to strategy selection, sizing, clearing and charges make earlier series unsuitable for splicing into this record.
 
 ## Market inputs and coverage
 
@@ -12,7 +12,7 @@ A path spread equals the sink price minus the source price. Each awarded MWh ear
 - **Long** — Emphasizes paths expected to cost money day-ahead and gain if the spread widens in real time.
 - **Short** — Emphasizes paths expected to pay money day-ahead and gain if the offsetting real-time payment is smaller.
 
-The joint path simulation uses modeled network response, correlated congestion and the UTC charge schedule. The filing screen totals entries across strategies within this product. Published market inputs cannot verify the incremental capacity of every path. Availability of similar paths does not establish how much volume would clear on a given constraint.
+The joint path simulation uses modeled network response, correlated congestion and the UTC charge schedule. The filing screen totals entries across strategies within this product. Published market inputs cannot verify the incremental capacity of every path. Availability of similar paths does not establish how much volume would clear on a given constraint. December 2026 figures use reconstructed orders. Input publication times could not be verified for every observation. Monthly administration is estimated using the latest published schedule. Daily reserve charges use published rates. Reconstructed path allocations precede the archived December 15 lists. Minor order differences remain.
 
 Price impact is the modeled change in clearing price caused by the submitted orders. A portfolio is evaluated as one account, including interacting orders and common charges. Its results cannot be reproduced by adding the component returns. Historical market data cannot establish actual incremental fills, participant-specific credit terms or final invoices.
 
@@ -22,9 +22,9 @@ For the reference size, operating funding is the greater of a $1M planning floor
 
 | Choice | Operating | Reserve | Funding | Adverse P&L / year | Adverse Sharpe | Adverse ROC |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Balanced | $1,000,000 | $407,331 | $1,407,331 | $614,459 | 2.25 | 43.27% |
-| Short | $1,000,000 | $464,219 | $1,464,219 | $621,524 | 1.92 | 40.65% |
-| Long | $1,000,000 | $586,217 | $1,586,217 | $387,132 | 1.26 | 23.78% |
+| Balanced | $1,000,000 | $407,331 | $1,407,331 | $616,029 | 2.27 | 43.38% |
+| Short | $1,000,000 | $464,219 | $1,464,219 | $623,258 | 1.93 | 40.77% |
+| Long | $1,000,000 | $586,217 | $1,586,217 | $394,469 | 1.28 | 24.23% |
 
 Annualized trading ROC equals average daily trading P&L times 365 divided by modeled funding. Calendar returns use each period’s actual P&L over that same fixed denominator. Figures exclude interest, financing, business overhead, taxes, management fees and partner compensation. The adverse sensitivity uses a funding denominator at least as large as the reference case.
 
@@ -34,6 +34,6 @@ A hosted pilot requires a separate replay with the desk’s budget, trade increm
 
 The strategies were developed with knowledge of 2023–2026. We evaluated three individual strategies and four combinations. This page shows selected results, including at most two portfolios. The selection favors historical winners. The record provides no independent test of future profitability.
 
-For inclusion, each calendar segment had to be profitable, as did the full record without its five largest daily gains. Maximum drawdown and worst daily loss could not exceed 20% and 10% of modeled funding. We also checked submission counts and required an adverse Sharpe of at least 1.0 and adverse trading ROC of at least 15%. The adverse scenario models reduced market depth and weaker trading results. It is a sensitivity test, not a loss bound.
+At selection, each calendar segment had to be profitable, as did the full record without its five largest daily gains. Maximum drawdown and worst daily loss could not exceed 20% and 10% of modeled funding. We also checked submission counts and required an adverse Sharpe of at least 1.0 and adverse trading ROC of at least 15%. The adverse scenario models reduced market depth and weaker trading results. It is a sensitivity test, not a loss bound.
 
-Eligible choices are ordered by the geometric mean of ordinary and adverse Sharpe and trading ROC. Sharpe equals mean daily trading P&L divided by its sample standard deviation times the square root of 365. It includes zero days and does not adjust for serial correlation. Maximum drawdown is the largest decline in cumulative P&L from the preceding high, including a zero opening balance. Correlations use daily P&L on matching dates.
+The original choices were ordered by the geometric mean of ordinary and adverse Sharpe and trading ROC. Sharpe equals mean daily trading P&L divided by its sample standard deviation times the square root of 365. It includes zero days and does not adjust for serial correlation. Maximum drawdown is the largest decline in cumulative P&L from the preceding high, including a zero opening balance. Correlations use daily P&L on matching dates.
