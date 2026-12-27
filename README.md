@@ -44,3 +44,5 @@ The alternatives share market exposure. Combining them would require a separate 
 [Contact James Kim, PhD](mailto:info@currentiq.app) to evaluate a complete strategy or portfolio at your desk’s proposed size. A smaller pilot requires its own execution and funding review.
 
 Historical simulations do not establish achievable fills or future returns. [CurrentIQ](https://currentiq.app/)
+
+[Daily commitments](commitments.csv) link simulated results to decisions recorded before the bidding cutoff. [How to verify](data/README.md#decision-verification)
