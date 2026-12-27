@@ -2,7 +2,7 @@
 
 [Results](README.md) · [Investor brief](investor-brief.pdf) · [CSV definitions](data/README.md)
 
-**Simulation · January 1, 2023 – December 24, 2026**. These results replace the previous reporting format. Changes to strategy selection, sizing, clearing and charges make earlier series unsuitable for splicing into this record.
+**Simulation · January 1, 2023 – December 26, 2026**. These results replace the previous reporting format. Changes to strategy selection, sizing, clearing and charges make earlier series unsuitable for splicing into this record.
 
 ## Market inputs and coverage
 
@@ -22,9 +22,9 @@ For the reference size, operating funding is the greater of a $1M planning floor
 
 | Choice | Operating | Reserve | Funding | Adverse P&L / year | Adverse Sharpe | Adverse ROC |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Balanced | $1,000,000 | $407,331 | $1,407,331 | $612,223 | 2.26 | 43.11% |
-| Short | $1,000,000 | $464,219 | $1,464,219 | $621,539 | 1.93 | 40.65% |
-| Long | $1,000,000 | $586,217 | $1,586,217 | $384,790 | 1.25 | 23.64% |
+| Balanced | $1,000,000 | $407,331 | $1,407,331 | $611,451 | 2.26 | 43.06% |
+| Short | $1,000,000 | $464,219 | $1,464,219 | $620,645 | 1.93 | 40.60% |
+| Long | $1,000,000 | $586,217 | $1,586,217 | $384,051 | 1.25 | 23.59% |
 
 Annualized trading ROC equals average daily trading P&L times 365 divided by modeled funding. Calendar returns use each period’s actual P&L over that same fixed denominator. Figures exclude interest, financing, business overhead, taxes, management fees and partner compensation. The adverse sensitivity uses a funding denominator at least as large as the reference case.
 
@@ -40,7 +40,7 @@ The original choices were ordered by the geometric mean of ordinary and adverse 
 
 ## Recent results
 
-Estimated PJM charges or preliminary prices apply to 2026-12-18 to 2026-12-24.
+Estimated PJM charges or preliminary prices apply to 2026-12-18 to 2026-12-26.
 
-Orders for 2026-12-18 to 2026-12-24 were reconstructed after the cutoff. These dates do not establish on-time decisions.
+Orders for 2026-12-18 to 2026-12-26 were reconstructed after the cutoff. These dates do not establish on-time decisions.
 
