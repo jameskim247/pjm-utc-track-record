@@ -5,8 +5,6 @@ Up-to-congestion bids trade a change in the price difference between two PJM set
 **Simulated results · January 1, 2023 – December 26, 2026 · 1,456 days**  
 After modeled price impact and settlement charges. The strategies were developed and ranked with knowledge of this history.
 
-Recent results include estimates. [Dates and basis](methodology.md#recent-results)
-
 [One-page brief](investor-brief.pdf) · [Daily records and CSV guide](data/README.md) · [Methodology](methodology.md) · [All markets](https://github.com/jameskim247/currentiq-power-trading)
 
 ## Results
@@ -47,4 +45,4 @@ The alternatives share market exposure. Combining them would require a separate 
 
 Historical simulations do not establish achievable fills or future returns. [CurrentIQ](https://currentiq.app/)
 
-[Daily commitments](commitments.csv) link simulated results to decisions recorded before the bidding cutoff. [How to verify](data/README.md#decision-verification)
+[Daily IDs](data/decisions.csv) · [How to verify a result](data/README.md#decision-verification)

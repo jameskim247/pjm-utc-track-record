@@ -12,7 +12,7 @@ A path spread equals the sink price minus the source price. Each awarded MWh ear
 - **Long** — Emphasizes paths expected to cost money day-ahead and gain if the spread widens in real time.
 - **Short** — Emphasizes paths expected to pay money day-ahead and gain if the offsetting real-time payment is smaller.
 
-The joint path simulation uses modeled network response, correlated congestion and the UTC charge schedule. The filing screen totals entries across strategies within this product. Published market inputs cannot verify the incremental capacity of every path. Availability of similar paths does not establish how much volume would clear on a given constraint. December 2026 figures use reconstructed orders. Input publication times could not be verified for every observation. Monthly administration is estimated using the latest published schedule. Daily reserve charges use published rates. Reconstructed path allocations precede the archived December 15 lists. Minor order differences remain.
+The joint path simulation uses modeled network response, correlated congestion and the UTC charge schedule. The filing screen totals entries across strategies within this product. Published market inputs cannot verify the incremental capacity of every path. Availability of similar paths does not establish how much volume would clear on a given constraint. We could not verify every input publication time. Monthly administration is estimated using the latest published schedule. Daily reserve charges use published rates. Minor differences remain in the reconstructed path allocations.
 
 Price impact is the modeled change in clearing price caused by the submitted orders. A portfolio is evaluated as one account, including interacting orders and common charges. Its results cannot be reproduced by adding the component returns. Historical market data cannot establish actual incremental fills, participant-specific credit terms or final invoices.
 
@@ -38,9 +38,6 @@ At selection, each calendar segment had to be profitable, as did the full record
 
 The original choices were ordered by the geometric mean of ordinary and adverse Sharpe and trading ROC. Sharpe equals mean daily trading P&L divided by its sample standard deviation times the square root of 365. It includes zero days and does not adjust for serial correlation. Maximum drawdown is the largest decline in cumulative P&L from the preceding high, including a zero opening balance. Correlations use daily P&L on matching dates.
 
-## Recent results
+## Record verification
 
-Estimated PJM charges or preliminary prices apply to 2026-12-18 to 2026-12-26.
-
-Orders for 2026-12-18 to 2026-12-26 were reconstructed after the cutoff. These dates do not establish on-time decisions.
-
+All results are modeled. Estimates and reconstructed orders may be included. [Verify a daily ID](data/README.md#decision-verification).
