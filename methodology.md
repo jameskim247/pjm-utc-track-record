@@ -24,7 +24,7 @@ For the reference size, operating funding is the greater of a $1M planning floor
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Balanced | $1,000,000 | $407,331 | $1,407,331 | $610,855 | 2.26 | 43.02% |
 | Short | $1,000,000 | $464,219 | $1,464,219 | $620,168 | 1.93 | 40.56% |
-| Long | $1,000,000 | $586,217 | $1,586,217 | $383,998 | 1.25 | 23.59% |
+| Long | $1,000,000 | $586,217 | $1,586,217 | $383,999 | 1.25 | 23.59% |
 
 Annualized trading ROC equals average daily trading P&L times 365 divided by modeled funding. Calendar returns use each period’s actual P&L over that same fixed denominator. Figures exclude interest, financing, business overhead, taxes, management fees and partner compensation. The adverse sensitivity uses a funding denominator at least as large as the reference case.
 

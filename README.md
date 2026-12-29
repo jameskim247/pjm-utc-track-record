@@ -25,7 +25,7 @@ P&L, Sharpe and return on capital (ROC) are annualized. Drawdown is measured aga
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | Balanced | $1,123,685 | $975,862 | $1,089,141 | $1,090,227 | $4,278,915 |
 | Short | $855,807 | $1,166,925 | $1,372,719 | $1,234,146 | $4,629,598 |
-| Long | $1,206,656 | $871,839 | $786,428 | $675,784 | $3,540,708 |
+| Long | $1,206,656 | $871,839 | $786,428 | $675,787 | $3,540,710 |
 
 Dollar results cover only the dates shown. Individual years are not annualized.
 
