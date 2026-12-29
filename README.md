@@ -12,8 +12,8 @@ After modeled price impact and settlement charges. The strategies were developed
 | Choice | P&L / year | Sharpe | ROC | Max drawdown | Worst day | Positive months |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | **[Balanced](data/strategies/balanced/daily.csv)** | $1.07M | 3.28 | 76.1% | -14.5% | -$125K | 42 / 48 |
-| **[Short](data/strategies/short/daily.csv)** | $1.16M | 3.01 | 79.1% | -15.9% | -$134K | 42 / 48 |
-| [Long](data/strategies/long/daily.csv) | $884K | 2.42 | 55.7% | -18.5% | -$145K | 36 / 48 |
+| **[Short](data/strategies/short/daily.csv)** | $1.16M | 3.01 | 79.2% | -15.9% | -$134K | 42 / 48 |
+| [Long](data/strategies/long/daily.csv) | $886K | 2.43 | 55.9% | -18.5% | -$145K | 36 / 48 |
 
 P&L, Sharpe and return on capital (ROC) are annualized. Drawdown is measured against modeled funding. The first two rows led the ranking at the original selection date.
 
@@ -23,9 +23,9 @@ P&L, Sharpe and return on capital (ROC) are annualized. Drawdown is measured aga
 
 | Choice | 2023 | 2024 | 2025 | 2026 to Dec 28 | Total |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Balanced | $1,123,685 | $975,862 | $1,089,141 | $1,087,964 | $4,276,652 |
-| Short | $855,807 | $1,166,925 | $1,372,719 | $1,233,503 | $4,628,955 |
-| Long | $1,206,656 | $871,839 | $786,428 | $666,461 | $3,531,385 |
+| Balanced | $1,123,685 | $975,862 | $1,089,141 | $1,090,227 | $4,278,915 |
+| Short | $855,807 | $1,166,925 | $1,372,719 | $1,234,146 | $4,629,598 |
+| Long | $1,206,656 | $871,839 | $786,428 | $675,784 | $3,540,708 |
 
 Dollar results cover only the dates shown. Individual years are not annualized.
 
