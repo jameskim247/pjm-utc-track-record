@@ -28,7 +28,7 @@ One row per operating date. The two running measures continue across calendar ye
 
 ```csv
 date,pnl,cumulative_pnl,drawdown,decision_id
-2026-12-31,-33.260000,4278315.450000,-4828.970000,a453e16be60a31fafad307012a4481ad27b0df758ad1610e3ba4d16f269146cb
+2026-12-31,-33.260000,4278315.260000,-4829.160000,a453e16be60a31fafad307012a4481ad27b0df758ad1610e3ba4d16f269146cb
 ```
 
 | Column | Meaning |
@@ -47,16 +47,16 @@ Weeks run Monday through Sunday. Boundary weeks count only the days in the recor
 
 ```csv
 period_start,period_end,days,calendar_days,pnl,max_drawdown,worst_day,positive_days
-2026-12-21,2026-12-27,7,7,3191.530000,-491.320000,-491.320000,4
+2026-12-21,2026-12-27,7,7,3191.450000,-491.320000,-491.320000,4
 ```
 
 ## 3. Monthly · 48 rows
 
-Each row covers a calendar month. December 2026 recorded **47,972.84 USD** over 31 days. Of those, 16 were profitable.
+Each row covers a calendar month. December 2026 recorded **47,972.65 USD** over 31 days. Of those, 16 were profitable.
 
 ```csv
 period_start,period_end,days,calendar_days,pnl,max_drawdown,worst_day,positive_days
-2026-12-01,2026-12-31,31,31,47972.840000,-10665.820000,-9302.740000,16
+2026-12-01,2026-12-31,31,31,47972.650000,-10665.820000,-9302.740000,16
 ```
 
 ### Columns shared by weekly and monthly files
@@ -80,7 +80,7 @@ One row per calendar year, through December 31, 2026. The first row starts on Ja
 
 ```csv
 year,period_start,period_end,days,calendar_days,pnl,max_drawdown,worst_day,sharpe,positive_months,months
-2026,2026-01-01,2026-12-31,365,365,1089627.510000,-203665.630000,-125068.770000,2.3761,11,12
+2026,2026-01-01,2026-12-31,365,365,1089627.320000,-203665.630000,-125068.770000,2.3761,11,12
 ```
 
 The date bounds, day counts, P&L, drawdown and worst day use the definitions above. These additional fields describe performance within each year.
@@ -98,7 +98,7 @@ The full-period summary used in the headline comparison. This file uses the comp
 
 ```csv
 period_start,period_end,days,total_pnl,annualized_pnl,sharpe,annualized_roc_pct,max_drawdown,max_drawdown_pct,worst_day,positive_months,months
-2023-01-01,2026-12-31,1461,4278315.450000,1068846.775667,3.2760,75.9485,-203665.630000,-14.4718,-125068.770000,42,48
+2023-01-01,2026-12-31,1461,4278315.260000,1068846.728200,3.2760,75.9485,-203665.630000,-14.4718,-125068.770000,42,48
 ```
 
 | Column | Meaning |

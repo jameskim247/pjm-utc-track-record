@@ -23,9 +23,9 @@ P&L, Sharpe and return on capital (ROC) are annualized. Drawdown is measured aga
 
 | Choice | 2023 | 2024 | 2025 | 2026 to Dec 31 | Total |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| Balanced | $1,123,685 | $975,862 | $1,089,141 | $1,089,628 | $4,278,315 |
+| Balanced | $1,123,685 | $975,862 | $1,089,141 | $1,089,627 | $4,278,315 |
 | Short | $855,807 | $1,166,925 | $1,372,719 | $1,233,882 | $4,629,334 |
-| Long | $1,206,656 | $871,839 | $786,428 | $675,148 | $3,540,072 |
+| Long | $1,206,656 | $871,839 | $786,428 | $675,147 | $3,540,071 |
 
 Dollar results cover only the dates shown. Individual years are not annualized.
 
